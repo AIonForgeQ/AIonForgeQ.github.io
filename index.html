@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucid Suite — AI-native creation tools</title>
+<meta name="description" content="Lucid Suite builds AI-native creation tools: design systems, canvases and agent clients where AI agents are the production force and humans hold final discretion.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c10'/%3E%3Cpath d='M32 12 L48 32 L32 52 L16 32 Z' fill='none' stroke='%237c6cff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%237c6cff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --bg-soft: #121218;
+    --card: #14141c;
+    --border: #232330;
+    --text: #e8e8ef;
+    --text-dim: #9a9aad;
+    --accent: #7c6cff;
+    --accent-soft: rgba(124, 108, 255, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 32px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px);
+    background: rgba(11, 11, 15, 0.72);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; letter-spacing: 0.2px; }
+  .brand svg { display: block; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* hero */
+  .hero {
+    position: relative;
+    padding: 128px 0 96px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% -5%, rgba(124, 108, 255, 0.16), transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 20%, rgba(94, 200, 255, 0.06), transparent 70%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px; font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(124, 108, 255, 0.25);
+    padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 28px;
+    letter-spacing: 0.3px;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+    max-width: 15ch;
+  }
+  h1 .grad {
+    background: linear-gradient(100deg, #a99cff 0%, #7c6cff 45%, #5ec8ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.sub {
+    margin-top: 26px;
+    font-size: 19px;
+    color: var(--text-dim);
+    max-width: 56ch;
+    line-height: 1.65;
+  }
+
+  /* sections */
+  section { padding: 88px 0; }
+  h2 {
+    font-size: 32px; font-weight: 650; letter-spacing: -0.8px;
+    margin-bottom: 14px;
+  }
+  .section-sub { color: var(--text-dim); font-size: 16px; max-width: 62ch; margin-bottom: 48px; }
+
+  /* product cards */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 38px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(124, 108, 255, 0.4); }
+  .card .tag {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card h3 { font-size: 22px; font-weight: 650; letter-spacing: -0.4px; }
+  .card h3 .lat { color: var(--text-dim); font-weight: 400; font-size: 15px; margin-left: 8px; }
+  .card p { color: var(--text-dim); font-size: 15.5px; max-width: 70ch; }
+  .card p strong { color: var(--text); font-weight: 550; }
+  .card .status {
+    margin-top: 10px;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--text-dim);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #f0b429; box-shadow: 0 0 8px rgba(240, 180, 41, 0.6); }
+  .dot.live { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.6); }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .principle {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .principle .num {
+    font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .principle h4 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .principle p { font-size: 14.5px; color: var(--text-dim); }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 56px 0 64px;
+  }
+  .foot-grid { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-start; }
+  .foot-brand { max-width: 40ch; color: var(--text-dim); font-size: 14.5px; }
+  .foot-brand .brand { margin-bottom: 14px; color: var(--text); }
+  .foot-col h5 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin-bottom: 14px; font-weight: 600; }
+  .foot-col a, .foot-col span { display: block; color: var(--text); font-size: 14.5px; text-decoration: none; margin-bottom: 8px; }
+  .foot-col a:hover { color: var(--accent); }
+  .legal { margin-top: 48px; color: #55555f; font-size: 13px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 88px 0 64px; }
+    section { padding: 64px 0; }
+    .card { padding: 28px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14141c"/><path d="M32 12 L48 32 L32 52 L16 32 Z" fill="none" stroke="#7c6cff" stroke-width="4"/><circle cx="32" cy="32" r="5" fill="#7c6cff"/></svg>
+      Lucid Suite
+    </div>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#how">How we build</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI-native creation tools</span>
+    <h1>Software directed by humans.<br><span class="grad">Produced by agents.</span></h1>
+    <p class="sub">
+      Lucid Suite builds the tooling layer for agent-native creation — design systems,
+      canvases and agent clients where AI agents are the production force and humans
+      hold final discretion. Not autocomplete for the old workflow; a new workflow.
+    </p>
+  </div>
+</header>
+
+<section id="products">
+  <div class="wrap">
+    <h2>The suite</h2>
+    <p class="section-sub">Three interoperating layers, one thesis: the same machine-executable document should serve the human editing directly and the agent commanding programmatically — as equals.</p>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag">Design</span>
+        <h3>Goudy <span class="lat">/ˈɡaʊdi/ — agent-native design system</span></h3>
+        <p>
+          The agent drafts, you decide. Goudy is being built to turn product requirements into
+          multi-screen designs — component reuse, layout constraints, interaction flows — and to export
+          <strong>implementation contracts</strong> precise enough for a coding agent to execute 1:1,
+          with no freedom left to interpretation. Fidelity is defined mathematically and verified by machine:
+          pixel-level geometry, layout behavior under resize, interaction state machines —
+          not eyeballing. A Figma-parity direct-manipulation canvas keeps the human
+          in final control at every step.
+        </p>
+        <span class="status"><span class="dot"></span>In active development</span>
+      </div>
+
+      <div class="card">
+        <span class="tag">Interface</span>
+        <h3>Lucid <span class="lat">/ˈluːsɪd/ — terminal-native agent client</span></h3>
+        <p>
+          A Rust-native agent interface for operators who live in the terminal: a faithful live
+          timeline of the agent's thinking, speech and actions — streamed in causal order, never
+          re-edited after the fact. Multi-model cascades across dozens of model families,
+          full tool-use pipelines, and rendering engineered to hold a hard 60fps frame gate
+          under stream load. Lucid is our own daily driver for directing agent work.
+        </p>
+        <span class="status"><span class="dot live"></span>In daily internal use</span>
+      </div>
+
+      <div class="card">
+        <span class="tag">Canvas</span>
+        <h3>Agentic Canvas <span class="lat">— high-performance design canvas, Rust</span></h3>
+        <p>
+          The rendering layer beneath the suite: a GPU-conscious canvas engine in Rust designed
+          for direct manipulation at machine speed — built so that both a human hand and an
+          agent command stream can drive the same document without either waiting on the other.
+        </p>
+        <span class="status"><span class="dot"></span>In active development</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="wrap">
+    <h2>How we build</h2>
+    <p class="section-sub">Agent-first is not our marketing copy — it is our production process. Every layer of the suite is both a tool for this workflow and a product of it.</p>
+    <div class="principles">
+      <div class="principle">
+        <div class="num">01</div>
+        <h4>Agents produce, humans decide</h4>
+        <p>Parallel agent sessions write the code, run the verification chains and prepare the diffs. The founder acts as architect and reviewer — intent and final discretion stay human.</p>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <h4>Verification over vibes</h4>
+        <p>Claims are machine-checked or they are not made. Pixel diffs, behavioral assertions, fidelity ledgers — if a property matters, a test asserts it.</p>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <h4>One document, equal operators</h4>
+        <p>The human editing directly and the agent commanding programmatically act on the same machine-executable artifact. No translation layer, no telephone game.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg width="22" height="22" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14141c"/><path d="M32 12 L48 32 L32 52 L16 32 Z" fill="none" stroke="#7c6cff" stroke-width="4"/><circle cx="32" cy="32" r="5" fill="#7c6cff"/></svg>
+          Lucid Suite
+        </div>
+        <p>An independent software studio building AI-native creation tools, based in Shanghai, China. Bootstrapped and self-funded.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="mailto:jyang8181@gmail.com">jyang8181@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+        <span>Goudy — design system</span>
+        <span>Lucid — agent client</span>
+        <span>Agentic Canvas — canvas engine</span>
+      </div>
+    </div>
+    <p class="legal">© 2026 Lucid Suite. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
